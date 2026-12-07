@@ -2,6 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 import pandas
 from urllib.parse import urljoin
+from TeamSeason import TeamSeason
 
 #Request the site, and error out if not available
 home_url = "https://www.scrapethissite.com/pages/forms/"
@@ -29,11 +30,15 @@ for card in book_cards:
         
     book_url = urljoin(home_url, title_link["href"])
 
-    book = Book(
-        title,
-        price,
-        availability,
-        book_url
+    team = TeamSeason(
+        name,
+        year,
+        wins,
+        losses,
+        ot_losses,
+        win_perc,
+        goals_f,
+        goals_a
     )
         
-    books.append(book)
+    teams.append(team)
